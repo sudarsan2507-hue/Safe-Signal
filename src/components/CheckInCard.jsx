@@ -179,7 +179,8 @@ const CheckInCard = ({
                     }}
                     aria-expanded={showCustom}
                 >
-                    <span className="duration-custom-label">Other</span>
+                    <span className="duration-value" aria-hidden="true">+</span>
+                    <span className="duration-unit">custom</span>
                 </button>
             </div>
 
