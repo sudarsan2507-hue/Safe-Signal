@@ -178,6 +178,7 @@ const CheckInCard = ({
                         setCustomError('');
                     }}
                     aria-expanded={showCustom}
+                    aria-label="Set a custom time"
                 >
                     <span className="duration-value" aria-hidden="true">+</span>
                     <span className="duration-unit">custom</span>

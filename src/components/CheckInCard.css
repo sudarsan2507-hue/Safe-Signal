@@ -129,11 +129,6 @@
   color: var(--accent);
 }
 
-.duration-custom-label {
-  font-size: 1rem;
-  font-weight: 600;
-}
-
 .checkin-custom {
   display: flex;
   flex-direction: column;
