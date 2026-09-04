@@ -114,12 +114,12 @@
   letter-spacing: 0.06em;
 }
 
-/* "Other" is a quieter sibling: available, but not competing with the presets
-   that start in a single tap. */
 .duration-start--custom {
+  /* Dashed marks it as a different kind of control, but the text stays
+     full-strength: muted grey next to three bold numerals read as disabled
+     rather than tappable, and people simply did not find it. */
   border-style: dashed;
-  border-color: var(--border-strong);
-  color: var(--text-muted);
+  color: var(--accent);
 }
 
 .duration-start--custom.is-open,
