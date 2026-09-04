@@ -73,11 +73,12 @@
    confirmation step — this gets used one-handed and in a hurry. */
 .checkin-durations {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-2);
 }
 
 .duration-start {
-  flex: 1;
+  flex: 1 1 4.5rem;
   min-height: 5rem;
   display: flex;
   flex-direction: column;
