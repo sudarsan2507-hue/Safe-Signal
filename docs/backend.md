@@ -5,7 +5,7 @@ prepares a message you send yourself.
 
 What this adds is the one thing a browser cannot do: **dispatching the alert
 with no help from your phone**, so it still goes out when you are unable to act.
-That is the gap the rest of the app cannot close — a web page has no way to send
+That is the gap the rest of the app cannot close - a web page has no way to send
 an SMS or place a call unattended, and if you have been taken, you are not there
 to press send.
 
@@ -35,7 +35,7 @@ nothing to act on.
 
 ---
 
-## Step 1 — Upstash (free tier is enough)
+## Step 1 - Upstash (free tier is enough)
 
 At [upstash.com](https://upstash.com):
 
@@ -48,7 +48,7 @@ That is deliberately not cron: a five-minute timer does not want a job polling
 every minute, and Vercel's Hobby plan limits cron frequency too severely for
 that to work anyway.
 
-## Step 2 — a signing secret
+## Step 2 - a signing secret
 
 ```bash
 node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
@@ -59,7 +59,7 @@ request is really yours. Without it, anyone guessing a check-in id could switch
 off your safety timer and leave you believing you were covered. Changing it
 later invalidates every check-in in flight.
 
-## Step 3 — pick who places the call
+## Step 3 - pick who places the call
 
 Set `MESSAGING_PROVIDER` to one of:
 
@@ -83,7 +83,7 @@ speaks the message, and put its URL in `EXOTEL_FLOW_URL`. The **text message**
 still carries the full detail including the location, which is why the alert
 never depends on the call alone.
 
-## Step 4 — environment variables
+## Step 4 - environment variables
 
 Copy `.env.example` to `.env.local` for local work. For production, add the same
 keys in **Vercel → Project → Settings → Environment Variables**.
@@ -91,7 +91,7 @@ keys in **Vercel → Project → Settings → Environment Variables**.
 Then set `VITE_BACKEND_ENABLED=true` so the client actually calls the API. Until
 that is set, the app uses only its on-device timer and says so.
 
-## Step 5 — check it
+## Step 5 - check it
 
 ```bash
 curl -X POST https://<your-app>/api/checkin/start \
@@ -99,7 +99,7 @@ curl -X POST https://<your-app>/api/checkin/start \
   -d '{"durationMs":60000,"contacts":[{"name":"Test","phone":"+919876543210"}]}'
 ```
 
-A missing configuration answers `503` and **names the variables it needs** —
+A missing configuration answers `503` and **names the variables it needs** - 
 that is deliberate, so a half-set-up deployment is diagnosable from the response
 rather than from a stack trace.
 
@@ -120,7 +120,7 @@ the response carries a warning naming the missing variable. Degrading to
 
 **Firing is claimed exactly once.** Schedulers retry, and a network hiccup after
 the calls were placed looks exactly like a failure. A claim key makes sure one
-missed check-in cannot ring a contact repeatedly — and the claim is *released*
+missed check-in cannot ring a contact repeatedly - and the claim is *released*
 if dispatch fails, so a transient outage does not permanently prevent the alert.
 
 **Cancel deletes the record first.** The fire endpoint refuses to act on a
@@ -140,7 +140,7 @@ Be clear-eyed about this. Today the app stores nothing off-device, and every
 screen says so truthfully. Turning the backend on means your contacts' phone
 numbers, your location, and your check-in schedule are held on a server.
 
-That is a real trade, not a technicality. I think it is worth making — *"we
+That is a real trade, not a technicality. I think it is worth making - *"we
 never uploaded your data"* is cold comfort if nobody was told you were in
-trouble — but the copy in the app should be updated to match once it is on, or
+trouble - but the copy in the app should be updated to match once it is on, or
 the app starts making a promise it no longer keeps.

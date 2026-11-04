@@ -6,8 +6,8 @@
 [![Vite](https://img.shields.io/badge/Vite-7-purple)](https://vite.dev/)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
-SafeSignal is a mobile-first web app that watches for signs of distress — a deliberate hand
-signal, tension in your voice, sudden violent movement — and prepares an alert for the people
+SafeSignal is a mobile-first web app that watches for signs of distress - a deliberate hand
+signal, tension in your voice, sudden violent movement - and prepares an alert for the people
 you trust. Everything runs on your device.
 
 ## What it actually does
@@ -37,14 +37,14 @@ serious limitation in the app, it cannot be fixed in the browser, and the UI sta
 outright rather than letting it be discovered at the worst moment.
 
 Closing it needs a server that holds the check-in deadline and dispatches through an SMS
-provider when it expires — so the alert leaves without depending on the person being able
+provider when it expires - so the alert leaves without depending on the person being able
 to act. That is the single change that would most improve this project.
 
 **That backend is now written and waiting for credentials.** It calls and texts your
 contacts automatically when a check-in is missed, with nothing required from your phone.
 It is off until configured, and the app says plainly which mode it is in rather than
 implying cover it does not have. See **[docs/backend.md](docs/backend.md)** to switch it
-on — it needs an Upstash account and a voice/SMS provider, and no `npm install`.
+on - it needs an Upstash account and a voice/SMS provider, and no `npm install`.
 
 ## Getting to help quickly
 
@@ -61,17 +61,17 @@ An emergency tool that takes four taps to reach is not an emergency tool.
   starts even offline. Navigations are network-first, so you always get the
   newest build when you do have a connection.
 
-There is no sign-up, no account and no password — there is no server to hold one.
+There is no sign-up, no account and no password - there is no server to hold one.
 
 **What installing does not buy you:** it is still a web app. It cannot run in the
 background, cannot watch sensors while closed, cannot listen for a hardware
-button, and cannot wake itself when a check-in expires — a missed deadline is
+button, and cannot wake itself when a check-in expires - a missed deadline is
 raised when you next open it. Those need a native app or a push backend.
 
 ## Why an alert was sent
 
 Every alert carries an incident record: what each sensor read, the peak risk,
-and a timeline of the moments that mattered — threshold crossed, countdown
+and a timeline of the moments that mattered - threshold crossed, countdown
 started, alert prepared. The emergency screen shows it, and a one-line summary
 travels in the message so the recipient knows what was actually measured rather
 than trusting a bare alert.
@@ -83,12 +83,12 @@ This is deliberate rather than a limitation. A log states in one line what a
 viewer would have to infer from thirty seconds of dark, shaky footage, and it
 makes a false positive diagnosable instead of mysterious. Recording would also
 be of limited use here: with no server, a clip could only be written to the
-device — the same device an attacker may take.
+device - the same device an attacker may take.
 
 ## Check-in timer
 
 The sensors cover *sudden* danger reasonably and *slow, silent* danger badly.
-Someone who is genuinely threatened goes quiet and still — they don't scream,
+Someone who is genuinely threatened goes quiet and still - they don't scream,
 and they don't hold a visible gesture up at a camera where an attacker can see
 it. Voice stress needs you to be speaking; the hand signal needs you to act.
 
@@ -101,7 +101,7 @@ acting is exactly what you cannot do.
   from the station", which is included in the alert
 - A 60-second grace period after expiry, because forgetting is far more likely
   than danger and a lapse should not wake your contacts
-- Works with the screen off and the app closed — state is derived from stored
+- Works with the screen off and the app closed - state is derived from stored
   timestamps, not a running timer, so a deadline missed while the browser was
   shut is honoured the moment you reopen it
 - Independent of the protection toggle and of every sensor permission
@@ -114,20 +114,20 @@ Three signals are combined into a single 0–1 risk score:
 
 | Sensor | Base weight | Source |
 | --- | --- | --- |
-| Hand signal | 0.5 | MediaPipe hand landmarks — a closed fist held 2 seconds |
+| Hand signal | 0.5 | MediaPipe hand landmarks - a closed fist held 2 seconds |
 | Voice tension | 0.3 | MFCC, pitch, spectral centroid, ZCR via Meyda |
 | Movement | 0.2 | DeviceMotion accelerometer |
 
 Weights are **renormalised across the sensors actually running**. This matters: with fixed
 weights, a laptop with only a camera would cap out at 0.5 and a phone with only a microphone at
-0.3 — both permanently below the 0.75 threshold, so no alert could ever fire.
+0.3 - both permanently below the 0.75 threshold, so no alert could ever fire.
 
 ### Escalation rules
 
 A high score alone is not enough. To escalate, **both** must hold:
 
 1. Risk ≥ 0.75, continuously, for 5 seconds, and
-2. Corroboration — either the hand signal is confirmed, or **two independent sensors** each read
+2. Corroboration - either the hand signal is confirmed, or **two independent sensors** each read
    ≥ 0.6.
 
 One noisy sensor can never summon help on its own. When those conditions are met you get a
@@ -135,7 +135,7 @@ One noisy sensor can never summon help on its own. When those conditions are met
 
 ### Voice scoring
 
-The voice score is **rule-based, not a trained model** — there is no training
+The voice score is **rule-based, not a trained model** - there is no training
 data and no network. Five features are combined:
 
 | Feature | Weight | Direction |
@@ -162,13 +162,13 @@ Thresholds were calibrated against synthetic calm and distressed speech:
 **Caveat worth stating plainly:** that calibration used synthesised signals, not
 recordings of real people. The ordering and separation are sound, but the exact
 numbers should be re-checked against real speech before anyone relies on them.
-Treat the voice score as a hint, not a measurement — which is why it can never
+Treat the voice score as a hint, not a measurement - which is why it can never
 raise an alert on its own.
 
 ### Voice baseline
 
 On start, SafeSignal spends five seconds learning how you normally sound, then scores *deviation
-from your own baseline* rather than absolute pitch or loudness — so a naturally loud or
+from your own baseline* rather than absolute pitch or loudness - so a naturally loud or
 high-pitched voice is not penalised. If you are silent during that window (the common case),
 calibration still closes on time and a baseline is adopted later, the first time you speak.
 
@@ -227,7 +227,7 @@ src/
 
 ## Testing
 
-69 tests cover the logic that is hard to verify by hand — sensor fusion and escalation, DSP
+69 tests cover the logic that is hard to verify by hand - sensor fusion and escalation, DSP
 framing and pitch estimation, stress inference, alert composition, and storage resilience.
 
 ```bash
@@ -269,8 +269,8 @@ to your unlocked device, they can read your contacts.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT - see [LICENSE](LICENSE).
 
 ## Author
 
-**Sudarsan** — [GitHub](https://github.com/sudarsan2507-hue)
+**Sudarsan** - [GitHub](https://github.com/sudarsan2507-hue)
